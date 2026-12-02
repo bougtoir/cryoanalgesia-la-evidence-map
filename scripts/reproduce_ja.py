@@ -276,6 +276,8 @@ def main(argv=None):
     f2, f3 = fig2_data(prim), fig3_data(prim)
     with open(os.path.join(out, "results.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
+    written = ["results.json", "table1_cohorts_by_domain_tier.csv", "table2_tierA_by_domain.csv", "figure1_prisma_data.csv",
+               "figure2_year_tier_data.csv", "figure3_domain_tier_data.csv", "figure_captions.txt"]
     write_csv(os.path.join(out, "table1_cohorts_by_domain_tier.csv"), table1(prim))
     write_csv(os.path.join(out, "table2_tierA_by_domain.csv"), table2(prim, gaps))
     write_csv(os.path.join(out, "figure1_prisma_data.csv"), [["quantity", "n"]] + [[k, v] for k, v in flow.items()])
@@ -285,8 +287,9 @@ def main(argv=None):
         f.write("\n".join(captions(res)) + "\n")
     if not a.no_figures:
         make_figures(flow, f2, f3, out)
+        written += [f"{n}.{e}" for n in ("Figure1_PRISMA", "Figure2_year_tier", "Figure3_domain_tier") for e in ("png", "tiff")]
     man = {"inputs": {p: sha256(os.path.join(ROOT, p)) for p in INPUTS},
-           "outputs": {n: sha256(os.path.join(out, n)) for n in sorted(os.listdir(out)) if n != "MANIFEST.json"}}
+           "outputs": {n: sha256(os.path.join(out, n)) for n in sorted(written)}}
     with open(os.path.join(out, "MANIFEST.json"), "w", encoding="utf-8") as f:
         json.dump(man, f, indent=1)
     print(f"wrote {len(man['outputs'])} files to {out}")
