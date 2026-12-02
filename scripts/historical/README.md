@@ -5,3 +5,6 @@ files from the review pipeline. They are kept as a record of how the frozen data
 of the reproduction workflow and are not runnable from a clean checkout: they reference the original workspace
 paths and external search APIs (credentials are read from environment variables, none are stored here). Use
 `scripts/reproduce_ja.py` instead.
+
+Intermediate record files containing bibliographic metadata or abstracts of retrieved records were removed from
+the current tree and are not redistributed.

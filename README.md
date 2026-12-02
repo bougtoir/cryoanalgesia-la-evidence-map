@@ -28,7 +28,7 @@ No network access, credentials or external APIs are needed after `pip install`. 
 | `results.json` | every number in the manuscript, with unit, denominator and definition | record / report / cohort |
 | `table1_cohorts_by_domain_tier.csv` | Table 1, all domain-by-tier cells and totals | cohort |
 | `table2_tierA_by_domain.csv` | Table 2 (computed columns; "Key evidence gap" is an author annotation from `inputs/TABLE2_KEY_GAP_ANNOTATIONS.csv`) | Tier A cohort |
-| `figure1_prisma_data.csv`, `Figure1_PRISMA.tiff/.png` | PRISMA-ScR flow, stage counts derived from the record ledgers | record / report / cohort |
+| `figure1_prisma_data.csv`, `Figure1_PRISMA.tiff/.png` | PRISMA-ScR flow, stage counts derived from the record ledgers in `inputs/` | record / report / cohort |
 | `figure2_year_tier_data.csv`, `Figure2_year_tier.tiff/.png` | publication year by tier, 1980 onward (5 pre-1980 reports not displayed) | report |
 | `figure3_domain_tier_data.csv`, `Figure3_domain_tier.tiff/.png` | clinical domain by tier | report |
 | `figure_captions.txt`, `MANIFEST.json` | figure legends; SHA-256 of inputs and outputs | |
@@ -56,8 +56,8 @@ other versions can change rasterization without changing the plotted data.
 | File | Role |
 |---|---|
 | `PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.csv`, `SYNTHESIS_REPORTS.csv`, `PROTOCOLS_ONGOING.csv` | included reports, Tier A extraction, tracked syntheses and protocols |
-| `DUPLICATE_MAP.csv` | all 43,969 retrieved records with source and duplicate group |
-| `MASTER_RECORDS.csv` | 23,502 deduplicated records; `title_abstract_status` and `full_text_status` are used for the PRISMA stages |
+| `inputs/RETRIEVAL_LEDGER.csv` | all 43,969 retrieved records: duplicate group, source database, query |
+| `inputs/SCREENING_LEDGER.csv` | 23,502 deduplicated records: internal record ID, duplicate group, title/abstract and full-text status |
 | `SEARCH_STRATEGIES_FULL.md`, `SEARCH_YIELDS.csv`, `SEARCH_EXPORT_MANIFEST.csv`, `CENTRAL_EXPORT_MANIFEST.csv`, `DATA_ACQUISITION_LEDGER.csv` | executed searches, yields, export manifests and acquisition ledger |
 | `PRISMA_FLOW_DATA_FINAL_RECONCILED.csv`, `CANONICAL_COUNTS_FINAL_RECONCILED.*`, `CANONICAL_SEMANTIC_ASSERTIONS.md` | frozen aggregate counts and coding rules (validation only) |
 | `provenance/` | classification, cohort-linkage and QC audits from the original review (documentary) |
@@ -72,10 +72,11 @@ The six files of Online Resource 3 (`PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.cs
   database searches, retrieval and human screening/classification decisions. These are documented in
   `SEARCH_*`, `DATA_ACQUISITION_LEDGER.csv`, `provenance/` and `scripts/historical/`, but those scripts use
   workspace paths and API keys (for example the Scopus API) and the results of a re-run would change over time.
-- The raw Scopus and CENTRAL exports are not redistributed; only manifests and record-level identifiers and
-  bibliographic metadata are included.
-- In `MASTER_RECORDS.csv`, the `final_eligibility` and `exclusion_reason` columns record a pre-reconciliation state
-  (for example 143/176/110 tier labels) and are not used. The reconciled inclusion sets are the
-  `PRIMARY_STUDY_MAP.csv`, `SYNTHESIS_REPORTS.csv` and `PROTOCOLS_ONGOING.csv` files. Reports excluded at
-  eligibility (662) are the eligibility-assessed records that are not in any of the three files.
+- Database exports and record-level bibliographic metadata (titles, authors, identifiers, abstracts) of the
+  retrieved records are not redistributed. The two ledgers in `inputs/` keep only internal record IDs, duplicate
+  groups, source database, query and screening status, which is what the PRISMA counts need. Bibliographic data are
+  provided only for the included and tracked reports (`PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.csv`,
+  `SYNTHESIS_REPORTS.csv`, `PROTOCOLS_ONGOING.csv`).
+- Reports excluded at eligibility (662) are the eligibility-assessed records that are not in any of the three
+  inclusion files. Reconciled tiers come from `PRIMARY_STUDY_MAP.csv`; the screening ledger carries no tier labels.
 - The manuscript DOCX itself is not generated here.
