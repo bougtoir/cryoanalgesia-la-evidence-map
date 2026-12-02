@@ -1,0 +1,377 @@
+{
+ "description": "Expected values extracted from the submitted Journal of Anesthesia manuscript DOCX and TIFF figures. Test fixture for scripts/verify_reproduction.py only; never read by scripts/reproduce_ja.py.",
+ "source_manuscript_sha256": "f79b6749e91fe0fd6354de42962327ec4883e44b6df6c987da95f89482cb054d",
+ "manuscript_text_values": {
+  "records_identified": [
+   43969
+  ],
+  "records_PubMed": [
+   9532
+  ],
+  "records_Scopus": [
+   33453
+  ],
+  "records_CENTRAL": [
+   622
+  ],
+  "records_ClinicalTrials": [
+   362
+  ],
+  "duplicates_removed": [
+   20467
+  ],
+  "records_after_dedup": [
+   23502
+  ],
+  "abstract_assessed": [
+   4359
+  ],
+  "eligibility_assessed": [
+   1231
+  ],
+  "eligibility_excluded": [
+   662
+  ],
+  "primary_study_reports": [
+   428,
+   428,
+   428
+  ],
+  "unique_cohorts": [
+   420,
+   420,
+   420
+  ],
+  "tier_A": [
+   124,
+   124,
+   124,
+   124,
+   124,
+   124,
+   124,
+   124
+  ],
+  "tier_B": [
+   152,
+   152
+  ],
+  "tier_C": [
+   144,
+   144
+  ],
+  "linked_secondary_reports": [
+   8
+  ],
+  "synthesis_reports": [
+   101
+  ],
+  "protocols_ongoing": [
+   40
+  ],
+  "year_min": [
+   1929,
+   1929
+  ],
+  "year_max": [
+   2026,
+   2026
+  ],
+  "randomized_reports": [
+   178
+  ],
+  "reports_by_domain.thoracic_chestwall": [
+   138
+  ],
+  "reports_by_domain.vascular_access": [
+   57
+  ],
+  "reports_by_domain.chronic_pain_neurolysis": [
+   54
+  ],
+  "reports_by_domain.orthopedic_msk": [
+   46
+  ],
+  "reports_by_domain.dental_oral": [
+   36
+  ],
+  "tierA_by_domain.thoracic_chestwall": [
+   46,
+   46
+  ],
+  "tierA_by_domain.vascular_access": [
+   24,
+   24
+  ],
+  "tierA_by_domain.dental_oral": [
+   23,
+   23
+  ],
+  "tierA_top3_domains_sum": [
+   93
+  ],
+  "tierA_randomized": [
+   77
+  ],
+  "tierA_cohort_observational": [
+   28
+  ],
+  "tierA_effect.favors_cryoanalgesia": [
+   28,
+   28
+  ],
+  "tierA_effect.no_significant_difference": [
+   35,
+   35
+  ],
+  "tierA_effect.favors_comparator": [
+   6,
+   6
+  ],
+  "tierA_effect.unclear/NR": [
+   55,
+   55
+  ],
+  "tierA_opioid_reported": [
+   41
+  ],
+  "tierA_persistent_pain_defined": [
+   10,
+   10,
+   10
+  ],
+  "tierA_by_domain.orthopedic_msk": [
+   5
+  ],
+  "tierA_by_domain.chronic_pain_neurolysis": [
+   4
+  ],
+  "pre1980_reports": [
+   5
+  ]
+ },
+ "table1": [
+  [
+   "Domain",
+   "Tier A",
+   "Tier B",
+   "Tier C",
+   "Total"
+  ],
+  [
+   "thoracic/chest wall",
+   "46",
+   "43",
+   "46",
+   "135"
+  ],
+  [
+   "vascular access",
+   "24",
+   "31",
+   "0",
+   "55"
+  ],
+  [
+   "dental/oral",
+   "23",
+   "9",
+   "4",
+   "36"
+  ],
+  [
+   "orthopedic/musculoskeletal",
+   "5",
+   "23",
+   "17",
+   "45"
+  ],
+  [
+   "chronic pain neurolysis",
+   "4",
+   "14",
+   "36",
+   "54"
+  ],
+  [
+   "dermatologic/office",
+   "10",
+   "4",
+   "5",
+   "19"
+  ],
+  [
+   "obstetric/perioperative",
+   "2",
+   "7",
+   "1",
+   "10"
+  ],
+  [
+   "other perioperative",
+   "8",
+   "10",
+   "17",
+   "35"
+  ],
+  [
+   "other procedural",
+   "2",
+   "11",
+   "18",
+   "31"
+  ],
+  [
+   "Total",
+   "124",
+   "152",
+   "144",
+   "420"
+  ]
+ ],
+ "table2": [
+  [
+   "Domain",
+   "Tier A cohorts",
+   "RCTs",
+   "Dominant cryo modality",
+   "Main LA comparator",
+   "Principal outcomes",
+   "Effect directions",
+   "Key evidence gap"
+  ],
+  [
+   "thoracic/chest wall",
+   "46",
+   "17",
+   "Intercostal nerve cryoablation/cryoanalgesia",
+   "epidural analgesia (LA-containing)",
+   "pain intensity (VAS/NRS); opioid consumption",
+   "favors cryoanalgesia 19, no significant difference 14, unclear/NR 13",
+   "heterogeneous comparators and persistent-pain definitions; few RCTs outside pectus repair"
+  ],
+  [
+   "vascular access",
+   "24",
+   "22",
+   "Vapocoolant spray",
+   "lidocaine",
+   "pain intensity (VAS/NRS); procedural pain",
+   "unclear/NR 11, no significant difference 9, favors comparator 4",
+   "short-horizon procedural-pain outcomes; little data on first-attempt success or cost"
+  ],
+  [
+   "dental/oral",
+   "23",
+   "15",
+   "Ice/cold pack or massage",
+   "benzocaine; topical LA (unspecified)",
+   "pain intensity (VAS/NRS); opioid consumption",
+   "unclear/NR 9, no significant difference 8, favors cryoanalgesia 6",
+   "pediatric-weighted evidence; precooling vs topical LA rarely separated from injection-pain confounders"
+  ],
+  [
+   "orthopedic/musculoskeletal",
+   "5",
+   "5",
+   "Percutaneous cryoneurolysis/cryoneurotomy",
+   "lidocaine; nerve block (LA)",
+   "pain intensity (VAS/NRS); NR",
+   "unclear/NR 5",
+   "few direct LA-comparator trials; TKA cryoneurolysis evidence is adjunctive or indirect"
+  ],
+  [
+   "chronic pain neurolysis",
+   "4",
+   "2",
+   "Percutaneous cryoneurolysis/cryoneurotomy",
+   "nerve block (LA)",
+   "pain intensity (VAS/NRS); opioid consumption",
+   "favors cryoanalgesia 3, unclear/NR 1",
+   "no direct LA comparator in most indications; durability beyond months unclear"
+  ],
+  [
+   "dermatologic/office",
+   "10",
+   "7",
+   "Ice/cold pack or massage",
+   "lidocaine; topical LA (unspecified)",
+   "pain intensity (VAS/NRS); opioid consumption",
+   "unclear/NR 8, no significant difference 2",
+   "small trials; mixed comparators (topical LA, nerve block, infiltration)"
+  ],
+  [
+   "obstetric/perioperative",
+   "2",
+   "2",
+   "Vapocoolant spray",
+   "local infiltration (LA)",
+   "pain intensity (VAS/NRS)",
+   "unclear/NR 1, no significant difference 1",
+   "very small evidence base; isolated trials only"
+  ],
+  [
+   "other perioperative",
+   "8",
+   "6",
+   "Vapocoolant spray",
+   "topical LA (unspecified)",
+   "pain intensity (VAS/NRS); NR",
+   "unclear/NR 5, favors comparator 2, no significant difference 1",
+   "scattered single trials across unrelated procedures"
+  ],
+  [
+   "other procedural",
+   "2",
+   "1",
+   "Ice/cold pack or massage",
+   "lidocaine",
+   "NR; pain intensity (VAS/NRS)",
+   "unclear/NR 2",
+   "scattered single trials across unrelated procedures"
+  ]
+ ],
+ "figure_legends": [
+  "Fig. 1 PRISMA-ScR flow diagram of record identification, screening, eligibility, and inclusion",
+  "Fig. 2 Publication year of primary study reports by evidence tier, 1980 onward (5 reports published before 1980 are not shown)",
+  "Fig. 3 Primary study reports by clinical domain and evidence tier"
+ ],
+ "figures": {
+  "Figure1_PRISMA": {
+   "size": [
+    4110,
+    3840
+   ],
+   "dpi": [
+    600,
+    600
+   ],
+   "rgb_sha256": "c026ac5151aee2967915efea9140cab0ddf6ed8635870a5511f5489e0d5be8a8",
+   "file_sha256": "23e18fd2df8a7cd7f793c600010f7caa18cbba07ce027c6412e375c342007f46"
+  },
+  "Figure2_year_tier": {
+   "size": [
+    4110,
+    2520
+   ],
+   "dpi": [
+    600,
+    600
+   ],
+   "rgb_sha256": "82bba1d4bfba53d8a5fc3573c43fb9f900f9e1e1bbafa7f8994ba137463e3b4c",
+   "file_sha256": "ecbad93f564dff021525d367b58816a916949a66b887e0db667eeb3c68efb8ed"
+  },
+  "Figure3_domain_tier": {
+   "size": [
+    4110,
+    2520
+   ],
+   "dpi": [
+    600,
+    600
+   ],
+   "rgb_sha256": "9e8e1ce2cfa22412bf059689d1852b0a477329613b6a33ecfc0a205343041d03",
+   "file_sha256": "086af98e5eca28ff2accb2dbe0501b898ad783a237addfcfb93d7e2978796cbd"
+  }
+ }
+}

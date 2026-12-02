@@ -1,0 +1,10 @@
+clinical_domain,key_evidence_gap,provenance
+thoracic_chestwall,heterogeneous comparators and persistent-pain definitions; few RCTs outside pectus repair,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+vascular_access,short-horizon procedural-pain outcomes; little data on first-attempt success or cost,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+dental_oral,pediatric-weighted evidence; precooling vs topical LA rarely separated from injection-pain confounders,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+orthopedic_msk,few direct LA-comparator trials; TKA cryoneurolysis evidence is adjunctive or indirect,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+chronic_pain_neurolysis,no direct LA comparator in most indications; durability beyond months unclear,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+derm_office,"small trials; mixed comparators (topical LA, nerve block, infiltration)",author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+obstetric_periop,very small evidence base; isolated trials only,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+periop_other,scattered single trials across unrelated procedures,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
+other_procedural,scattered single trials across unrelated procedures,author narrative annotation (not computed from data); copied verbatim from the JA manuscript generator GAP mapping
