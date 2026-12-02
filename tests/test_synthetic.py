@@ -70,9 +70,10 @@ class Synthetic(unittest.TestCase):
 
     def test_prisma_from_ledgers(self):
         dup = [{"duplicate_group_id": g, "source": s} for g, s in [("g1", "PubMed"), ("g1", "Scopus"), ("g2", "CENTRAL"), ("g3", "ClinicalTrials")]]
-        master = [{"record_id": "S1", "retained_record": "1", "title_abstract_status": "advanced", "full_text_status": "eligibility_assessed"},
-                  {"record_id": "X", "retained_record": "1", "title_abstract_status": "advanced", "full_text_status": "eligibility_assessed"},
-                  {"record_id": "Y", "retained_record": "1", "title_abstract_status": "excluded_title", "full_text_status": "not_assessed"}]
+        master = [{"record_id": "S1", "title_abstract_status": "advanced", "full_text_status": "eligibility_assessed"},
+                  {"record_id": "X", "title_abstract_status": "advanced", "full_text_status": "eligibility_assessed"},
+                  {"record_id": "Y", "title_abstract_status": "excluded_title", "full_text_status": "not_assessed"}]
+        master = [dict(m, duplicate_group_id=g) for m, g in zip(master, ["g1", "g2", "g3"])]
         prim = [rep("S1", "S1", "A")]
         f = R.prisma_counts(dup, master, prim, [], [])
         self.assertEqual(f["records identified from databases"], 4)

@@ -4,9 +4,8 @@ from the frozen data files in this repository.
 
 Usage: python scripts/reproduce_ja.py --output-dir reproduced
 
-Inputs (repository root, read-only): DUPLICATE_MAP.csv, MASTER_RECORDS.csv (title/abstract/full-text status
-columns only), PRIMARY_STUDY_MAP.csv, SYNTHESIS_REPORTS.csv, PROTOCOLS_ONGOING.csv,
-inputs/TABLE2_KEY_GAP_ANNOTATIONS.csv. No network access, no credentials, no absolute paths.
+Inputs (read-only): inputs/RETRIEVAL_LEDGER.csv, inputs/SCREENING_LEDGER.csv, PRIMARY_STUDY_MAP.csv,
+SYNTHESIS_REPORTS.csv, PROTOCOLS_ONGOING.csv, inputs/TABLE2_KEY_GAP_ANNOTATIONS.csv. No network access, no credentials, no absolute paths.
 """
 import argparse, csv, hashlib, json, os, sys
 from collections import Counter
@@ -39,9 +38,9 @@ def cohort_primary(prim):
 def prisma_counts(dup, master, prim, syn, prot):
     """Stage counts derived from the record-level ledgers (not from the frozen aggregate PRISMA table)."""
     groups = {r["duplicate_group_id"] for r in dup}
-    retained = [r for r in master if r["retained_record"] == "1"]
-    if len(retained) != len(groups):
-        raise ValueError("retained records do not match duplicate groups")
+    retained = master
+    if len(retained) != len(groups) or {r["duplicate_group_id"] for r in retained} != groups:
+        raise ValueError("screening ledger does not have exactly one record per duplicate group")
     tstat = Counter(r["title_abstract_status"] for r in retained)
     fstat = Counter(r["full_text_status"] for r in retained)
     elig_ids = {r["record_id"] for r in retained if r["full_text_status"] == "eligibility_assessed"}
@@ -87,9 +86,9 @@ def results(prim, flow):
 
     def put(k, v, unit, denom, definition):
         res[k] = {"value": v, "unit": unit, "denominator": denom, "definition": definition}
-    put("records_identified", flow["records identified from databases"], "record", None, "rows of DUPLICATE_MAP.csv")
+    put("records_identified", flow["records identified from databases"], "record", None, "rows of inputs/RETRIEVAL_LEDGER.csv")
     for key, label in SOURCES:
-        put("records_" + key, flow[label], "record", "records_identified", f"DUPLICATE_MAP source == {key}")
+        put("records_" + key, flow[label], "record", "records_identified", f"RETRIEVAL_LEDGER source == {key}")
     put("duplicates_removed", flow["duplicate records removed"], "record", "records_identified", "records - duplicate groups")
     put("records_after_dedup", flow["records screened (title)"], "record", None, "distinct duplicate_group_id")
     put("title_excluded", flow["records excluded at title"], "record", "records_after_dedup", "title_abstract_status == excluded_title")
@@ -251,7 +250,7 @@ def sha256(path):
     return h.hexdigest()
 
 
-INPUTS = ["DUPLICATE_MAP.csv", "MASTER_RECORDS.csv", "PRIMARY_STUDY_MAP.csv", "SYNTHESIS_REPORTS.csv",
+INPUTS = ["inputs/RETRIEVAL_LEDGER.csv", "inputs/SCREENING_LEDGER.csv", "PRIMARY_STUDY_MAP.csv", "SYNTHESIS_REPORTS.csv",
           "PROTOCOLS_ONGOING.csv", "inputs/TABLE2_KEY_GAP_ANNOTATIONS.csv"]
 
 
@@ -269,7 +268,8 @@ def main(argv=None):
     if inside and os.path.relpath(o, root).split(os.sep)[0] in (".", "inputs", "scripts", "reference", "tests", "provenance"):
         sys.exit("refusing to write outputs into the repository root or source folders")
     os.makedirs(out, exist_ok=True)
-    dup, master, prim = read_csv("DUPLICATE_MAP.csv"), read_csv("MASTER_RECORDS.csv"), read_csv("PRIMARY_STUDY_MAP.csv")
+    dup, master = read_csv("inputs/RETRIEVAL_LEDGER.csv"), read_csv("inputs/SCREENING_LEDGER.csv")
+    prim = read_csv("PRIMARY_STUDY_MAP.csv")
     syn, prot = read_csv("SYNTHESIS_REPORTS.csv"), read_csv("PROTOCOLS_ONGOING.csv")
     gaps = {r["clinical_domain"]: r["key_evidence_gap"] for r in read_csv("inputs/TABLE2_KEY_GAP_ANNOTATIONS.csv")}
     flow = prisma_counts(dup, master, prim, syn, prot)

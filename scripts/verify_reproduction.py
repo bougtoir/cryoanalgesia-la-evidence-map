@@ -48,7 +48,7 @@ def tally(items):
 
 def independent():
     v = {}
-    dup = dicts("DUPLICATE_MAP.csv")
+    dup = dicts("inputs/RETRIEVAL_LEDGER.csv")
     v["records_identified"] = len(dup)
     src = tally(r["source"] for r in dup)
     for s in ("PubMed", "CENTRAL", "Scopus", "ClinicalTrials"):
@@ -56,7 +56,8 @@ def independent():
     groups = set(r["duplicate_group_id"] for r in dup)
     v["records_after_dedup"] = len(groups)
     v["duplicates_removed"] = len(dup) - len(groups)
-    master = dicts("MASTER_RECORDS.csv")
+    master = dicts("inputs/SCREENING_LEDGER.csv")
+    check("screening ledger: one record per duplicate group", sorted(r["duplicate_group_id"] for r in master), sorted(groups))
     status = {}
     for r in master:
         status[r["record_id"]] = (r["title_abstract_status"], r["full_text_status"])
