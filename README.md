@@ -77,7 +77,7 @@ The six files of Online Resource 3 (`PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.cs
   groups, source database, query and screening status, which is what the PRISMA counts need. Full bibliographic
   data are provided for the included and tracked reports (`PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.csv`,
   `SYNTHESIS_REPORTS.csv`, `PROTOCOLS_ONGOING.csv`); the audit tables in `provenance/` also contain short citations
-  (author, year, journal) of records assessed at the eligibility stage.
+  (author, year, journal, with DOI/PMID where available) of records assessed at the eligibility stage.
 - Reports excluded at eligibility (662) are the eligibility-assessed records that are not in any of the three
   inclusion files. Reconciled tiers come from `PRIMARY_STUDY_MAP.csv`; the screening ledger carries no tier labels.
 - The manuscript DOCX itself is not generated here.
