@@ -74,9 +74,10 @@ The six files of Online Resource 3 (`PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.cs
   workspace paths and API keys (for example the Scopus API) and the results of a re-run would change over time.
 - Database exports and record-level bibliographic metadata (titles, authors, identifiers, abstracts) of the
   retrieved records are not redistributed. The two ledgers in `inputs/` keep only internal record IDs, duplicate
-  groups, source database, query and screening status, which is what the PRISMA counts need. Bibliographic data are
-  provided only for the included and tracked reports (`PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.csv`,
-  `SYNTHESIS_REPORTS.csv`, `PROTOCOLS_ONGOING.csv`).
+  groups, source database, query and screening status, which is what the PRISMA counts need. Full bibliographic
+  data are provided for the included and tracked reports (`PRIMARY_STUDY_MAP.csv`, `TIER_A_COMPLETE.csv`,
+  `SYNTHESIS_REPORTS.csv`, `PROTOCOLS_ONGOING.csv`); the audit tables in `provenance/` also contain short citations
+  (author, year, journal) of records assessed at the eligibility stage.
 - Reports excluded at eligibility (662) are the eligibility-assessed records that are not in any of the three
   inclusion files. Reconciled tiers come from `PRIMARY_STUDY_MAP.csv`; the screening ledger carries no tier labels.
 - The manuscript DOCX itself is not generated here.
