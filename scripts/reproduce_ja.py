@@ -182,6 +182,7 @@ def make_figures(flow, f2, f3, out):
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
     from PIL import Image
+    matplotlib.rcdefaults()  # ignore any user matplotlibrc / style so output matches the submitted figures
     plt.rcParams["font.family"] = "DejaVu Sans"
     plt.rcParams["hatch.linewidth"] = 0.6
     plt.rcParams["xtick.labelsize"] = 7
@@ -260,7 +261,11 @@ def main(argv=None):
     ap.add_argument("--no-figures", action="store_true")
     a = ap.parse_args(argv)
     out = os.path.abspath(a.output_dir)
-    if os.path.commonpath([out, ROOT]) == ROOT and os.path.relpath(out, ROOT).split(os.sep)[0] in ("", "inputs", "scripts", "reference", "tests"):
+    try:
+        inside = os.path.commonpath([out, ROOT]) == ROOT
+    except ValueError:  # different drives on Windows
+        inside = False
+    if inside and os.path.relpath(out, ROOT).split(os.sep)[0] in (".", "inputs", "scripts", "reference", "tests", "provenance"):
         sys.exit("refusing to write outputs into the repository root or source folders")
     os.makedirs(out, exist_ok=True)
     dup, master, prim = read_csv("DUPLICATE_MAP.csv"), read_csv("MASTER_RECORDS.csv"), read_csv("PRIMARY_STUDY_MAP.csv")
