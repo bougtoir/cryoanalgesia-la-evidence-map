@@ -261,11 +261,12 @@ def main(argv=None):
     ap.add_argument("--no-figures", action="store_true")
     a = ap.parse_args(argv)
     out = os.path.abspath(a.output_dir)
+    o, root = os.path.normcase(os.path.realpath(out)), os.path.normcase(os.path.realpath(ROOT))
     try:
-        inside = os.path.commonpath([out, ROOT]) == ROOT
+        inside = os.path.commonpath([o, root]) == root
     except ValueError:  # different drives on Windows
         inside = False
-    if inside and os.path.relpath(out, ROOT).split(os.sep)[0] in (".", "inputs", "scripts", "reference", "tests", "provenance"):
+    if inside and os.path.relpath(o, root).split(os.sep)[0] in (".", "inputs", "scripts", "reference", "tests", "provenance"):
         sys.exit("refusing to write outputs into the repository root or source folders")
     os.makedirs(out, exist_ok=True)
     dup, master, prim = read_csv("DUPLICATE_MAP.csv"), read_csv("MASTER_RECORDS.csv"), read_csv("PRIMARY_STUDY_MAP.csv")
